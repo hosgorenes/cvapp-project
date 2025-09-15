@@ -1,0 +1,40 @@
+.app-container {
+  display: flex;
+  flex-direction: column;
+  /* içindeki elemanlar üstten alta */
+  gap: 2rem;
+
+  width: 100%;
+  max-width: 1200px;
+  background-color: #fff;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  padding: 2rem;
+}
+
+.form-sections {
+  display: flex;
+  flex-direction: row;
+  /* yan yana */
+  justify-content: space-between;
+  gap: 2rem;
+}
+
+.form-submit {
+  text-align: center;
+}
+
+.submit-all-button {
+  padding: 0.75rem 2rem;
+  background: #28a745;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: bold;
+}
+
+.submit-all-button:hover {
+  background: #28a745;
+}

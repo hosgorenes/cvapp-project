@@ -1,0 +1,21 @@
+body {
+  background-color: #a57979;
+  margin: 0;
+  /* tarayıcı default boşlukları kaldırsın */
+  display: flex;
+  justify-content: center;
+  /* ortala */
+  align-items: center;
+  /* dikey ortala */
+  min-height: 100vh;
+  /* ekranın tamamını kapla */
+}
+
+
+
+h1 {
+  text-align: center;
+  font-size: 80px;
+  margin-top: 1px;
+  color: #ffffff;
+}

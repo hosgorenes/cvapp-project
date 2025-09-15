@@ -1,0 +1,44 @@
+.general-info-container {
+    width: 100%;
+    /* Grid sütununun tam genişliği */
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 1rem;
+    background: #278aec;
+    /* Mavi arkaplan geri getir */
+    color: white;
+    text-align: center;
+    /* İçeriği ortalar */
+}
+
+.general-info-container h1 {
+    margin-bottom: 1rem;
+    font-size: 1.2rem;
+    color: #ffffff;
+}
+
+.general-info-container input {
+    display: block;
+    width: 95%;
+    margin-bottom: 0.75rem;
+    padding: 0.5rem;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+.general-info-container button {
+    margin-top: 0.5rem;
+    padding: 0.4rem 1rem;
+    background: #28a745;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-left: auto;
+    margin-right: auto;
+    display: block;
+}
+
+.general-info-container button:hover {
+    background: #218838;
+}
