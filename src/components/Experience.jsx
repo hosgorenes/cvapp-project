@@ -1,6 +1,6 @@
 import '../styles/Experience.css'
 import { useState } from 'react'
-import { addExperience, openEdit, saveEdit } from '../utils/experienceUtils'
+import { addExperience, openEdit, saveEdit, deleteExperience } from '../utils/experienceUtils'
 
 export function Experience({ experiences, setExperiences }) {
     const [company, setCompany] = useState('')
@@ -12,19 +12,25 @@ export function Experience({ experiences, setExperiences }) {
 
 
     function handleAddExperience() {
-        addExperience({ company, position, startDate, endDate }, setExperiences);
-        setCompany('');
-        setPosition('');
-        setStartDate('');
-        setEndDate('');
+        const success = addExperience({ company, position, startDate, endDate }, setExperiences);
+        if (success) {
+            setCompany('');
+            setPosition('');
+            setStartDate('');
+            setEndDate('');
+        }
     }
-
     function handleOpenEdit() {
         openEdit(experiences, setEditData, setIsEditing);
     }
 
     function handleSaveEdit() {
         saveEdit(editData, setExperiences, setIsEditing);
+    }
+
+    function handleDeleteFunction(id) {
+        deleteExperience(id, setExperiences);
+        setEditData(prev => prev.filter(exp => exp.id !== id));
     }
 
     return (
@@ -108,11 +114,17 @@ export function Experience({ experiences, setExperiences }) {
                                         }}
                                     />
                                 </div>
+                                <button
+                                    className="delete-btn"
+                                    onClick={() => handleDeleteFunction(exp.id)}
+                                >
+                                    Delete Experience {index + 1}
+                                </button>
                             </div>
 
                         ))}
-                        <button type="button" onClick={handleSaveEdit}>Save</button>
-                        <button type="button" onClick={() => setIsEditing(false)}>Cancel</button>
+                        <button className="save-btn" type="button" onClick={handleSaveEdit}>Save</button>
+                        <button className="cancel-btn" type="button" onClick={() => setIsEditing(false)}>Cancel</button>
 
                     </div>
                 </div>

@@ -1,5 +1,5 @@
 export function addEducation({ school, titleOfStudy, startDate, endDate }, setEducations) {
-    if (school && titleOfStudy) {
+    if (school && titleOfStudy && startDate && endDate) {
         const newEducation = {
             id: Date.now(),
             school,
@@ -8,6 +8,12 @@ export function addEducation({ school, titleOfStudy, startDate, endDate }, setEd
             endDate,
         };
         setEducations((prev) => [...prev, newEducation]);
+        alert("Education added successfully!");
+        return true;
+    }
+    else {
+        alert("Please fill in all fields of education");
+        return false;
     }
 }
 
@@ -19,4 +25,8 @@ export function openEdit(educations, setEditData, setIsEditing) {
 export function saveEdit(editData, setEducations, setIsEditing) {
     setEducations(editData);
     setIsEditing(false);
+}
+
+export function deleteEducation(id, setEducations) {
+    setEducations(prev => prev.filter(edu => edu.id !== id));
 }

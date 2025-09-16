@@ -42,3 +42,64 @@
 .general-info-container button:hover {
     background: #218838;
 }
+
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+
+.modal-content {
+    background: rgb(39, 97, 222);
+    padding: 20px;
+    border-radius: 10px;
+    width: 400px;
+    min-height: 200px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    text-align: center;
+    max-height: 80vh;
+    overflow-y: auto;
+    overflow-x: hidden;
+
+}
+
+.edit-block {
+    background: #f8f9fa;
+    padding: 15px;
+    margin-bottom: 20px;
+    border-radius: 8px;
+}
+
+.edit-block h4 {
+    margin-bottom: 15px;
+    text-align: left;
+    color: #333;
+}
+
+.form-row {
+    display: flex;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.form-row label {
+    width: 120px;
+    font-weight: 500;
+    color: #222;
+    text-align: left;
+}
+
+.form-row input {
+    flex: 1;
+    padding: 6px;
+}

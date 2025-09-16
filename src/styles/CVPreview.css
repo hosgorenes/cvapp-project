@@ -1,0 +1,32 @@
+.cv-preview {
+    width: 210mm;
+    /* A4 genişlik */
+    min-height: 297mm;
+    /* A4 yükseklik */
+    margin: auto;
+    padding: 20mm;
+    background: white;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+    font-family: Arial, sans-serif;
+}
+
+.cv-preview h1 {
+    font-size: 24px;
+    margin-bottom: 10px;
+    color: #000000;
+}
+
+.cv-preview h2 {
+    font-size: 18px;
+    margin-top: 20px;
+    border-bottom: 1px solid #ccc;
+}
+
+.cv-preview ul {
+    list-style: none;
+    padding: 0;
+}
+
+.cv-preview li {
+    margin-bottom: 8px;
+}

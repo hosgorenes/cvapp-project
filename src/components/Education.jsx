@@ -1,6 +1,6 @@
 import '../styles/Education.css'
 import { useState } from 'react'
-import { addEducation, openEdit, saveEdit } from '../utils/educationUtils'
+import { addEducation, openEdit, saveEdit, deleteEducation } from '../utils/educationUtils'
 
 export function Education({ educations, setEducations }) {
     const [school, setSchool] = useState('')
@@ -11,11 +11,13 @@ export function Education({ educations, setEducations }) {
     const [editData, setEditData] = useState([]);
 
     function handleAddEducation() {
-        addEducation({ school, titleOfStudy, startDate, endDate }, setEducations);
-        setSchool('');
-        setTitleOfStudy('');
-        setStartDate('');
-        setEndDate('');
+        const success = addEducation({ school, titleOfStudy, startDate, endDate }, setEducations);
+        if (success) {
+            setSchool('');
+            setTitleOfStudy('');
+            setStartDate('');
+            setEndDate('');
+        }
     }
 
     function handleOpenEdit() {
@@ -24,6 +26,11 @@ export function Education({ educations, setEducations }) {
 
     function handleSaveEdit() {
         saveEdit(editData, setEducations, setIsEditing);
+    }
+
+    function handleDeleteFunction(id) {
+        deleteEducation(id, setEducations);
+        setEditData(prev => prev.filter(edu => edu.id !== id));
     }
 
     return (
@@ -109,10 +116,16 @@ export function Education({ educations, setEducations }) {
                                         }}
                                     />
                                 </div>
+                                <button
+                                    className="delete-btn"
+                                    onClick={() => handleDeleteFunction(edu.id)}
+                                >
+                                    Delete Education {index + 1}
+                                </button>
                             </div>
                         ))}
-                        <button type="button" onClick={handleSaveEdit}>Save</button>
-                        <button type="button" onClick={() => setIsEditing(false)}>Cancel</button>
+                        <button className="save-btn" type="button" onClick={handleSaveEdit}>Save</button>
+                        <button className="cancel-btn" type="button" onClick={() => setIsEditing(false)}>Cancel</button>
                     </div>
                 </div>
             )}
